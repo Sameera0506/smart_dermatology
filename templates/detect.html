@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Detect Disease - Smart Dermatology{% endblock %}
+
+{% block content %}
+<section class="detect-section">
+    <div class="container">
+        <h1>Detect Skin Disease</h1>
+        <p class="section-description">Upload a clear image of your skin condition for AI-powered analysis</p>
+        
+        <div class="upload-area">
+            <form method="POST" action="{{ url_for('predict') }}" enctype="multipart/form-data" id="upload-form">
+                <div class="upload-container">
+                    <div class="upload-icon">
+                        <span>📁</span>
+                    </div>
+                    <h3>Drop your image here</h3>
+                    <p>or</p>
+                    <label for="file-input" class="btn btn-primary btn-file">
+                        Browse Files
+                    </label>
+                    <input type="file" name="file" id="file-input" accept="image/*" required>
+                    <p class="upload-hint">Supported formats: JPG, JPEG, PNG, GIF (Max 16MB)</p>
+                </div>
+                <div class="preview-container" id="preview-container" style="display: none;">
+                    <img id="image-preview" src="" alt="Preview">
+                </div>
+                <button type="submit" class="btn btn-primary btn-large" id="predict-btn" style="display: none;">
+                    Analyze Image
+                </button>
+            </form>
+        </div>
+        
+        <div class="tips">
+            <h3>Tips for best results:</h3>
+            <ul>
+                <li>Use good lighting - ensure the affected area is well-lit</li>
+                <li>Take a clear, close-up photo of the skin condition</li>
+                <li>Avoid blur or motion in the image</li>
+                <li>Include the entire affected area in the frame</li>
+                <li>Use a neutral background</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const fileInput = document.getElementById('file-input');
+    const previewContainer = document.getElementById('preview-container');
+    const imagePreview = document.getElementById('image-preview');
+    const predictBtn = document.getElementById('predict-btn');
+    const uploadForm = document.getElementById('upload-form');
+    
+    // Show alert if there's a flash message about non-skin image
+    document.addEventListener('DOMContentLoaded', function() {
+        const flashMessages = document.querySelectorAll('.flash-error');
+        flashMessages.forEach(function(msg) {
+            if (msg.textContent.includes('skin disease') || msg.textContent.includes('skin condition')) {
+                alert('⚠️ ' + msg.textContent);
+            }
+        });
+    });
+    
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                previewContainer.style.display = 'block';
+                predictBtn.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Show loading animation when form is submitted
+    uploadForm.addEventListener('submit', function(e) {
+        // Create loading overlay
+        const loadingOverlay = document.createElement('div');
+        loadingOverlay.className = 'loading-overlay';
+        loadingOverlay.innerHTML = `
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Analyzing Image...</h3>
+                <p>Our AI model is examining your skin condition</p>
+                <p class="loading-hint">This may take a few seconds</p>
+            </div>
+        `;
+        document.body.appendChild(loadingOverlay);
+        
+        // Disable the submit button to prevent double submission
+        predictBtn.disabled = true;
+        predictBtn.textContent = 'Processing...';
+    });
+</script>
+{% endblock %}

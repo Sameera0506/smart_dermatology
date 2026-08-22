@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Smart Dermatology{% endblock %}
+
+{% block content %}
+<section class="result-section">
+    <div class="container">
+        <h1>Prediction Result</h1>
+        
+        <div class="result-card">
+            <div class="result-image">
+                <img src="{{ url_for('static', filename='uploads/' + image) }}" alt="Uploaded Image">
+            </div>
+            
+            <div class="result-details">
+                <div class="result-item">
+                    <h3>Predicted Disease</h3>
+                    <p class="disease-name">{{ disease }}</p>
+                </div>
+                
+                <div class="result-item">
+                    <h3>Confidence Score</h3>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: {{ confidence }}%"></div>
+                    </div>
+                    <p class="confidence-value">{{ confidence }}%</p>
+                </div>
+                
+                <div class="result-item">
+                    <h3>Severity Level</h3>
+                    <p class="severity-badge severity-{{ severity|lower }}">{{ severity }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="skin-care-tips">
+            <h3>💡 Skin Care Tips for {{ disease }}</h3>
+            <ul class="tips-list">
+                {% for tip in skin_care_tips %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <div class="result-actions">
+            <a href="{{ url_for('detect') }}" class="btn btn-primary">New Detection</a>
+            <a href="{{ url_for('history') }}" class="btn btn-secondary">View History</a>
+            <a href="{{ url_for('dermatologist') }}" class="btn btn-secondary">Find Dermatologist</a>
+        </div>
+        
+        <div class="disclaimer-box">
+            <h3>⚠️ Important Notice</h3>
+            <p>This is an AI-generated prediction and should not be considered as medical advice. 
+            Please consult a qualified dermatologist for proper diagnosis and treatment.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Dermatology - Skin Disease Detection{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Smart Dermatology – Skin Disease Detection</h1>
+        <p class="hero-subtitle">Advanced AI-Powered Skin Disease Detection System</p>
+        <p class="hero-description">
+            Upload a skin image and get instant predictions for various skin conditions using our 
+            state-of-the-art CNN model. Early detection can save lives.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('detect') }}" class="btn btn-primary">Start Detection</a>
+            <a href="{{ url_for('history') }}" class="btn btn-secondary">View History</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="image-placeholder">
+            <span class="placeholder-icon">🔬</span>
+            <p>AI-Powered Analysis</p>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Our Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📸</div>
+            <h3>Image Upload</h3>
+            <p>Simply upload a photo of your skin condition and get instant results</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Prediction</h3>
+            <p>Our CNN model analyzes the image and identifies potential skin diseases</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Progress Tracking</h3>
+            <p>Keep track of your detection history and monitor changes over time</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🏥</div>
+            <h3>Find Help</h3>
+            <p>Locate nearby dermatologists and healthcare facilities</p>
+        </div>
+    </div>
+</section>
+
+<section class="diseases-info">
+    <h2>Detectable Skin Conditions</h2>
+    <div class="diseases-grid">
+        <div class="disease-item">Actinic keratosis</div>
+        <div class="disease-item">Atopic Dermatitis</div>
+        <div class="disease-item">Benign keratosis</div>
+        <div class="disease-item">Dermatofibroma</div>
+        <div class="disease-item">Melanocytic nevus</div>
+        <div class="disease-item">Melanoma</div>
+        <div class="disease-item">Squamous cell carcinoma</div>
+        <div class="disease-item">Tinea Ringworm Candidiasis</div>
+        <div class="disease-item">Vascular lesion</div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Ready to Get Started?</h2>
+    <p>Upload a skin image now and get your instant prediction</p>
+    <a href="{{ url_for('detect') }}" class="btn btn-primary btn-large">Upload Image</a>
+</section>
+{% endblock %}
